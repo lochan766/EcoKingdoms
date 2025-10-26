@@ -1,210 +1,221 @@
-# Design Guidelines: Fantasy Resource Management & Community Builder
+# Design Guidelines: NH Wallpaper & Home Decor
 
 ## Design Approach
 
-**Primary Reference:** Hybrid approach combining fantasy strategy games (Civilization, Banished, Frostpunk) with eco-simulation aesthetics (Eco, Cities: Skylines). The design balances immersive fantasy theming with clear data visualization for resource management.
+**Primary Reference:** Luxury home brands (Restoration Hardware, West Elm) combined with high-end service portfolio aesthetics. The design emphasizes craftsmanship, attention to detail, and aspirational living through sophisticated visual presentation.
 
 **Core Principles:**
-- Immersive fantasy world-building through visual hierarchy
-- Information clarity for complex resource systems
-- Approachable sustainability messaging without preaching
-- Touch-friendly interfaces for cross-device play
+- Premium aesthetic through generous whitespace and refined typography
+- Trust-building through professional imagery and clear service communication
+- Gallery-focused presentation showcasing transformation results
+- Approachable sophistication - elegant but not intimidating
 
 ## Typography
 
 **Font Families:**
-- Primary Headings: "Cinzel" or "Philosopher" (medieval fantasy feel)
-- UI Labels & Body: "Inter" or "Rubik" (clean, modern readability)
-- Numbers/Stats: "JetBrains Mono" (monospaced for data alignment)
+- Headings: "Playfair Display" or "Cormorant Garamond" (serif, elegant)
+- Body/UI: "Inter" or "Manrope" (sans-serif, clean readability)
+- Accents: "Montserrat" (uppercase, light weight for labels)
 
 **Type Scale:**
-- Hero/Page Titles: text-5xl to text-6xl, font-bold
-- Section Headers: text-3xl to text-4xl, font-semibold  
+- Hero Headlines: text-5xl to text-7xl, font-serif
+- Page Titles: text-4xl to text-5xl, font-serif, font-semibold
+- Section Headers: text-3xl to text-4xl, font-serif
 - Card Titles: text-xl to text-2xl, font-medium
-- Body/UI Text: text-base to text-lg
-- Small Labels: text-sm, uppercase tracking-wide
-- Data/Numbers: text-lg to text-2xl, font-mono
+- Body Text: text-base to text-lg, leading-relaxed
+- Small Labels: text-xs to text-sm, uppercase, tracking-wider
 
 ## Layout System
 
-**Spacing Units:** Consistent use of Tailwind spacing: 2, 4, 6, 8, 12, 16, 20, 24 units
-- Micro spacing (icons, inline elements): 2, 4
-- Component padding: 6, 8
-- Section spacing: 12, 16, 20
-- Major separations: 24
+**Spacing Units:** Tailwind primitives: 4, 6, 8, 12, 16, 20, 24, 32
+- Component padding: 6, 8, 12
+- Section vertical spacing: 16, 20, 24, 32
+- Container gaps: 8, 12, 16
 
 **Grid Structure:**
-- Dashboard: 12-column grid with 2-3 column sidebars for persistent info
-- Resource cards: 3-4 column grid (lg:grid-cols-4 md:grid-cols-2)
-- Mobile: Single column stack with priority-based ordering
+- Desktop containers: max-w-7xl with px-8
+- Portfolio galleries: 3-column masonry (lg:grid-cols-3 md:grid-cols-2)
+- Service cards: 3-column grid
+- Two-column layouts: 60/40 split for text/image pairings
 
 ## Component Library
 
 ### Navigation
-**Primary Game HUD:** Fixed top bar (h-16) containing:
-- Kingdom/settlement name with level badge
-- Resource counters (wood, stone, food, gold) with icons
-- Season/time indicator with animated icon
-- Settings/profile button group
 
-**Side Panel:** Left sidebar (w-64 to w-80) with:
-- Building menu with categorized icons
-- Community roster with avatars
-- Quick actions panel
-- Collapsible on mobile (hamburger menu)
+**Header:** Fixed top navigation (h-20) with transparent-to-solid on scroll
+- Logo left (h-10 to h-12)
+- Center: Primary nav links (Home, Services, Portfolio, About, Contact)
+- Right: Phone number with icon, "Get Quote" CTA button
+- Mobile: Hamburger menu with full-screen overlay
 
-### Core Game Components
+**Footer:** Rich multi-column layout
+- Column 1: Logo, tagline, social icons
+- Column 2: Quick links (Services, Portfolio, FAQs)
+- Column 3: Contact info (address, phone, email, hours)
+- Column 4: Newsletter signup with input field
+- Bottom bar: Copyright, privacy policy, certifications/affiliations
 
-**Resource Cards:**
-- Elevated cards with subtle borders (border-2)
-- Icon + resource name header
-- Large number display (text-4xl, font-mono)
-- Trend indicator (arrow + percentage change)
-- Quick action button at bottom
-- Spacing: p-6, gap-4
+### Homepage Components
 
-**Building Tiles:**
-- Square or landscape ratio cards
-- Illustration/icon placeholder at top (h-32 to h-40)
-- Building name and level
-- Resource costs displayed as inline badges
-- Construction progress bar if applicable
-- Hover state: slight elevation increase
+**Hero Section:** Full-width (h-screen) with large background image
+- Overlay gradient (bottom to transparent)
+- Centered content: Headline + subheadline + dual CTAs
+- CTAs: Primary "Request Consultation" + Secondary "View Portfolio"
+- Scroll indicator at bottom
+- Blurred background on CTA buttons for readability
 
-**Community Member Cards:**
-- Avatar circle (w-12 h-12 to w-16 h-16)
-- Name and role labels
-- Skill indicators as horizontal bars
-- Status badges (working, resting, learning)
-- Click to expand for detailed view
-- Grid layout: 2-3 columns on desktop
+**Services Overview:** 3-column grid
+- Icon or small image top (h-16 w-16 rounded)
+- Service name heading
+- Brief description (2-3 lines)
+- "Learn More" link with arrow
+- Hover: subtle lift effect
+- Padding: p-8, gap-6
 
-**Sustainability Tracker:**
-- Circular progress indicator for overall eco-score
-- Category breakdown (energy, waste, biodiversity) as smaller rings or bars
-- Achievement badges for milestones
-- Tips panel with actionable suggestions
-- Located in dedicated dashboard section or modal
+**Portfolio Preview:** Masonry grid showing 6 featured projects
+- Overlay on hover reveals project name and category
+- "View Full Portfolio" CTA centered below grid
+- Each image card: aspect-ratio-square to aspect-ratio-4/3
 
-**Crafting/Production Interface:**
-- Recipe card layout showing inputs → outputs
-- Ingredient slots with quantity selectors
-- Animated arrow or process visualization
-- Time estimate and sustainability impact score
-- Batch production slider
-- "Craft" button with resource availability check
+**Trust Indicators Section:** 4-column stat display
+- Large number (text-5xl, font-bold)
+- Label beneath (years experience, projects completed, satisfied clients, certifications)
+- Light background differentiation
 
-**Modal Dialogs:**
-- Centered overlay with backdrop blur
-- Max width: max-w-2xl to max-w-4xl
-- Padding: p-8 to p-12
-- Clear header with close button (top-right)
-- Content area with scrollable overflow
-- Action buttons footer with primary/secondary hierarchy
+**Testimonials Carousel:** 2-column layout showing 2 testimonials
+- Quote text (text-lg, italic)
+- Client name, location, and photo (circular, w-16 h-16)
+- Star rating display
+- Navigation dots below
+- Padding: p-12, max-w-6xl
 
-### Data Visualization
+**CTA Banner:** Full-width section with background image overlay
+- Centered headline: "Transform Your Space Today"
+- Supporting text and phone number prominently displayed
+- Single primary CTA button with blurred background
+- Padding: py-32
 
-**Resource Flow Charts:**
-- Production and consumption trends over time
-- Line graphs with filled areas
-- Interactive tooltips on hover
-- Time range selector (24h, 7d, 30d)
+### Services Page Components
 
-**Stats Dashboard:**
-- 2x2 or 3x3 grid of metric cards
-- Each shows: icon, label, large number, change indicator
-- Compact spacing (p-4) for density
+**Service Detail Cards:** Expanded cards per service type
+- Large representative image (h-64 to h-80)
+- Service title and comprehensive description
+- Bulleted features/benefits list
+- Process timeline visualization (4-5 steps with icons)
+- Pricing starting information
+- "Schedule Consultation" CTA
+- Layout: alternating left/right image-text splits
 
-### Forms & Input
+**Process Section:** Horizontal timeline
+- 5-6 numbered steps with icons
+- Brief description under each
+- Connecting line between steps
+- Mobile: vertical stack
 
-**Build/Action Forms:**
-- Clear labels with helper text
-- Numeric steppers for quantities
-- Checkbox/toggle for options
-- Visual preview of outcomes
-- Cost summary before confirmation
-- Submit button shows resource availability state
+### Portfolio Page Components
 
-**Sliders:**
-- Resource allocation controls
-- Population assignment
-- Production priorities
-- Clear min/max labels, current value displayed
+**Gallery Grid:** Filterable masonry layout
+- Filter tabs: All, Residential, Commercial, Wallpaper, Paint, Decor
+- Mix of portrait/landscape images (natural aspect ratios)
+- Hover: zoom-in effect with overlay showing project details
+- Click: opens full-screen modal with project details
 
-## Imagery
+**Project Detail Modal:**
+- Large hero image with thumbnail carousel below
+- Project title, location, completion date
+- Challenge/solution narrative
+- Materials used list
+- Client testimonial if available
+- Close button top-right
 
-### Hero Section (Landing/Tutorial)
-**Large Hero Image:** Full-width fantasy landscape showing a thriving village with sustainable elements (windmills, gardens, green roofs). Position: Top of landing page, h-96 to h-screen with vertical centering of overlaid content.
+### About Page Components
 
-**In-Game Imagery:**
-- Building illustrations for each structure type
-- Resource icons (hand-drawn fantasy style)
-- Character portraits for community members
-- Environment backgrounds showing seasonal changes
-- Achievement badges with nature motifs
+**Story Section:** Two-column split
+- Left: Large founder/team photo (h-96)
+- Right: Company history, mission statement (max-w-prose)
+- Heritage timeline showing key milestones
 
-**Placement Strategy:**
-- Main game view: Illustrated map/settlement view as background
-- Building menu: Icon thumbnails for each structure
-- Tutorial screens: Illustrated examples
-- Achievement unlocks: Celebratory imagery in modals
+**Team Grid:** 3-4 column layout
+- Professional headshots (aspect-square, rounded-lg)
+- Name, title, brief bio
+- Years of experience badge
 
-## Interactions & States
+**Certifications Display:** Logo grid showing partnerships and certifications
+- Grayscale with color on hover
+- 4-6 logos per row
 
-**Button States:**
-- Default: Solid with subtle shadow
-- Hover: Slight scale (scale-105) and shadow increase
-- Disabled: Reduced opacity with "insufficient resources" tooltip
-- Loading: Spinner icon with text change
+### Contact Page Components
 
-**Card Interactions:**
-- Hover: Gentle lift (shadow-lg)
-- Selected/Active: Border highlight with glow effect
-- Clickable areas clearly indicated with cursor-pointer
+**Split Layout:** 50/50 desktop, stacked mobile
+- Left: Contact form
+  - Fields: Name, Email, Phone, Service Interest (dropdown), Message (textarea)
+  - Clear labels above inputs
+  - Large submit button
+  - Form validation indicators
+  - Padding: p-12
+- Right: Contact information card + embedded map
+  - Business hours prominently displayed
+  - Multiple contact methods (phone, email, address)
+  - Social media links
+  - Map iframe or placeholder (h-64)
 
-**Animations:** Minimal and purposeful
-- Resource counter updates: Brief highlight pulse
-- Construction progress: Smooth bar fill
-- New achievements: Confetti or sparkle effect
-- Page transitions: Subtle fade (duration-200)
-- NO continuous background animations
-- NO distracting particle effects
+**FAQ Accordion:** Below contact form
+- Common questions about services, pricing, timeline
+- Expandable sections with smooth animation
+
+## Images
+
+**Homepage Hero:** Professional installation shot showing craftsman applying premium wallpaper in an elegant room. Full-screen (h-screen), subtle overlay gradient for text readability. Position: Top of homepage.
+
+**Service Page Images:** High-quality before/after transformations, detail shots of wallpaper patterns and textures, team members working on installations. Each service section uses h-64 to h-80 imagery.
+
+**Portfolio Gallery:** 20-30 finished project photos showcasing variety of styles, rooms, and applications. Mix of wide shots and detail close-ups. Natural aspect ratios in masonry grid.
+
+**About Page:** Team photo (group or individuals), workspace/showroom image, historical photos if applicable. Professional headshots for team members (square format).
+
+**Trust-Building:** Client home transformations, material samples, certification badges, brand partner logos.
+
+All images should convey quality, professionalism, and aspirational living. Use authentic project photos rather than stock imagery when possible.
 
 ## Responsive Behavior
 
 **Desktop (lg):** 
-- Multi-panel layout with persistent sidebars
-- 3-4 column grids for cards
-- Expanded data visualizations
+- Multi-column grids (3-4 columns)
+- Side-by-side image/text layouts
+- Expanded navigation
+- Larger imagery
 
 **Tablet (md):**
 - 2-column grids
-- Collapsible side panels with toggle
+- Stacked image/text sections
 - Touch-optimized button sizes (min h-12)
 
 **Mobile (base):**
-- Single column stack
-- Bottom navigation for primary actions
-- Swipeable cards for browsing
+- Single column throughout
+- Full-width cards
+- Hamburger navigation
+- Stacked contact form
+- Priority content ordering
 - Larger tap targets (min h-14)
-- Priority-based content ordering
 
-## Special Considerations
+## Interactions
 
-**Cross-Device Sync Indicator:**
-- Subtle cloud icon showing sync status
-- Toast notification on successful sync
-- Warning state if offline
+**Minimal Animation Philosophy:**
+- Smooth scroll behavior
+- Fade-in on scroll for sections (duration-300)
+- Gallery image zoom on hover
+- Button hover: subtle shadow increase
+- NO decorative animations
+- NO parallax effects
+
+**Button States:**
+- Primary: Solid with backdrop-blur when on images
+- Hover: Gentle shadow growth
+- Focus: Visible outline for accessibility
 
 **Accessibility:**
-- Icon buttons include aria-labels
-- Resource counts announced for screen readers
-- Keyboard navigation for all interactions
-- Sufficient color contrast (WCAG AA minimum)
-- Focus indicators clearly visible
-
-**Progressive Disclosure:**
-- Tutorial overlays for new players (dimmed background, spotlighted element)
-- Advanced features unlock with progression
-- Tooltips for all game mechanics
-- Help icon in HUD for contextual assistance
+- WCAG AA contrast ratios minimum
+- Alt text for all images
+- Keyboard navigation support
+- Form field labels and error states
+- Skip navigation link
